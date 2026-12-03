@@ -117,6 +117,14 @@ textarea{min-height:120px;resize:vertical}
 .err{color:#FF6B6B;font-size:13px;margin-top:6px;display:none}
 .err.show{display:block}
 
+/* waitlist */
+.waitlist{background:var(--panel);border-top:6px solid var(--blue)}
+.waitlist .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start}
+.waitlist .specs{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.waitlist .specs i{font-style:normal;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:10px 16px;border:1px solid #26303B;color:var(--white)}
+.waitlist .specs i b{color:var(--blue)}
+@media (max-width:980px){.waitlist .grid{grid-template-columns:1fr;gap:40px}}
+
 /* brands */
 .offer{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
 .o{background:var(--panel);border:1px solid var(--line);padding:30px 26px 32px}
@@ -205,7 +213,7 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
       <a href="#email">The email</a>
       <a href="#brands">Work with me</a>
       <a href="#life">Life</a>
-      <a class="btn" href="#email">Join</a>
+      <a class="btn" href="#waitlist">Founding Dads</a>
     </nav>
   </div>
 </header>
@@ -232,6 +240,29 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
     <p>Yours might be your lunch break, after the kids are down, or a Saturday before everybody's up. It doesn't matter when. It matters that you make it, and that you stop saying you don't have time.</p>
   </div>
 </div>
+
+<section class="s waitlist" id="waitlist">
+  <div class="wrap grid">
+    <div>
+      <div class="kicker">Coming January</div>
+      <h2>The Dad Hour</h2>
+      <p class="intro">A 4-week plan for dads who make the time. Built around the hours you actually have, not the ones you wish you had.</p>
+      <div class="specs"><i><b>4</b> weeks</i><i><b>3</b> days a week</i><i><b>45</b> minutes</i><i>Garage or gym</i></div>
+      <p class="intro">Founding dads get first access on Dec 10, and the lowest price it'll ever be.</p>
+    </div>
+    <div class="card">
+      <h3>Join the Founding Dads</h3>
+      <p>Get on the list. First access goes to you before anyone else.</p>
+      <form id="waitForm" novalidate>
+        <div class="field"><label class="f" for="w-name">First name</label><input id="w-name" name="name" autocomplete="given-name" placeholder="Mike"></div>
+        <div class="field"><label class="f" for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email" placeholder="mike@email.com"><div class="err" id="w-err">Enter a valid email.</div></div>
+        <button class="btn" type="submit">Count me in</button>
+        <div class="msg" id="w-msg"></div>
+      </form>
+      <p class="fine">You'll also get Before They Wake, my weekly email. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
 
 <section class="s">
   <div class="wrap">
@@ -387,7 +418,19 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
 (function(){
   var live = /alphadadhours\.com$|netlify\.app$/.test(location.hostname);
   function valid(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());}
-  function wire(formId, emailId, errId, msgId, okText){
+  // Kit form IDs: Before They Wake = 10279769, Founding Dads Waitlist = 10279770
+  function toKit(kitId, f){
+    var p=new URLSearchParams();
+    p.append('email_address', f.querySelector('[name=email]').value.trim());
+    var n=f.querySelector('[name=name]'); if(n&&n.value.trim()) p.append('fields[first_name]', n.value.trim());
+    return fetch('https://app.kit.com/forms/'+kitId+'/subscriptions',{method:'POST',mode:'no-cors',body:p});
+  }
+  function toNetlify(f){
+    var body=new URLSearchParams(new FormData(f)).toString();
+    return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){if(!r.ok)throw 0;});
+  }
+  function wire(formId, emailId, errId, msgId, okText, kitId, netlify){
     var f=document.getElementById(formId), e=document.getElementById(emailId),
         err=document.getElementById(errId), msg=document.getElementById(msgId);
     e.addEventListener('input',function(){err.classList.remove('show');});
@@ -395,14 +438,17 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
       ev.preventDefault();
       if(!valid(e.value)){err.classList.add('show');e.focus();return;}
       if(!live){msg.textContent='Preview only. This form starts working once the site is live on Netlify.';msg.classList.add('show');return;}
-      var body=new URLSearchParams(new FormData(f)).toString();
-      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
-        .then(function(r){if(!r.ok)throw 0;msg.textContent=okText;msg.classList.add('show');f.reset();})
+      var jobs=[];
+      if(kitId) jobs.push(toKit(kitId,f));
+      if(netlify) jobs.push(toNetlify(f));
+      Promise.all(jobs)
+        .then(function(){msg.textContent=okText;msg.classList.add('show');f.reset();})
         .catch(function(){msg.textContent="That didn't go through. Try again in a minute.";msg.classList.add('show');});
     });
   }
-  wire('emailForm','e-email','e-err','e-msg',"You're in. Watch your inbox.");
-  wire('brandForm','b-email','b-err','b-msgbox',"Got it. I'll be in touch soon.");
+  wire('waitForm','w-email','w-err','w-msg',"You're in. Check your inbox to confirm, then watch for Dec 10.",'10279770',false);
+  wire('emailForm','e-email','e-err','e-msg',"You're in. Check your inbox to confirm.",'10279769',true);
+  wire('brandForm','b-email','b-err','b-msgbox',"Got it. I'll be in touch soon.",null,true);
   document.querySelectorAll('[data-placeholder]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();});});
 })();
 </script>
