@@ -213,7 +213,7 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
       <a href="#email">The email</a>
       <a href="#brands">Work with me</a>
       <a href="#life">Life</a>
-      <a class="btn" href="#waitlist">Founding Dads</a>
+      <a class="btn" href="#waitlist">The Dad Hour</a>
     </nav>
   </div>
 </header>
@@ -244,22 +244,17 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
 <section class="s waitlist" id="waitlist">
   <div class="wrap grid">
     <div>
-      <div class="kicker">Coming January</div>
+      <div class="kicker">Founding price ends Dec 21</div>
       <h2>The Dad Hour</h2>
       <p class="intro">A 4-week plan for dads who make the time. Built around the hours you actually have, not the ones you wish you had.</p>
       <div class="specs"><i><b>4</b> weeks</i><i><b>3</b> days a week</i><i><b>45</b> minutes</i><i>Garage or gym</i></div>
-      <p class="intro">Founding dads get first access on Dec 10, and the lowest price it'll ever be.</p>
+      <p class="intro">Founding dads get it for $29, the lowest price it'll ever be. It goes to $49 on Jan 1. The plan hits your inbox Dec 29.</p>
     </div>
     <div class="card">
-      <h3>Join the Founding Dads</h3>
-      <p>Get on the list. First access goes to you before anyone else.</p>
-      <form id="waitForm" novalidate>
-        <div class="field"><label class="f" for="w-name">First name</label><input id="w-name" name="name" autocomplete="given-name" placeholder="Mike"></div>
-        <div class="field"><label class="f" for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email" placeholder="mike@email.com"><div class="err" id="w-err">Enter a valid email.</div></div>
-        <button class="btn" type="submit">Count me in</button>
-        <div class="msg" id="w-msg"></div>
-      </form>
-      <p class="fine">You'll also get Before They Wake, my weekly email. Unsubscribe anytime.</p>
+      <h3>Become a Founding Dad</h3>
+      <p>$29 through Dec 21. After that it's $49.</p>
+      <a class="btn" href="https://alphadadhours.gumroad.com/l/dadhour" target="_blank" rel="noopener">Get The Dad Hour</a>
+      <p class="fine">Secure checkout through Gumroad. Not ready yet? <a href="#email">Get the weekly email</a> instead.</p>
     </div>
   </div>
 </section>
@@ -446,7 +441,6 @@ footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line)
         .catch(function(){msg.textContent="That didn't go through. Try again in a minute.";msg.classList.add('show');});
     });
   }
-  wire('waitForm','w-email','w-err','w-msg',"You're in. Check your inbox to confirm, then watch for Dec 10.",'10279770',false);
   wire('emailForm','e-email','e-err','e-msg',"You're in. Check your inbox to confirm.",'10279769',true);
   wire('brandForm','b-email','b-err','b-msgbox',"Got it. I'll be in touch soon.",null,true);
   document.querySelectorAll('[data-placeholder]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();});});
