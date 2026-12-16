@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work With Me | Alpha Dad Hours</title>
+<meta name="description" content="UGC and brand content from Judson Sullivan of Alpha Dad Hours: real-dad content for brands that fit how dads train, live and show up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#07090C; --panel:#0D1116; --panel2:#11161C; --line:#1C232C;
+  --white:#EEF2F6; --muted:#A3ADB8; --steel:#5E6873; --blue:#1E90FF;
+  --wide:'Archivo',Inter,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.kicker{font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.32em;color:var(--blue);text-transform:uppercase}
+h1,h2,h3,h4{font-family:var(--wide);font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:.01em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.logo{display:inline-flex;flex-direction:column;align-items:center;border:3px solid var(--white);padding:9px 13px 8px;text-decoration:none}
+.logo .t{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:.07em;line-height:1;color:var(--white)}
+.logo .r{display:flex;align-items:center;gap:7px;width:100%;margin-top:5px}
+.logo .r i{flex:1;height:2px;background:var(--steel)}
+.logo .r b{font-family:var(--wide);font-stretch:125%;font-weight:600;font-size:7px;letter-spacing:.5em;margin-right:-.5em;color:var(--blue)}
+.logo.lg{border-width:4px;padding:22px 30px 20px}
+.logo.lg .t{font-size:40px}
+.logo.lg .r{gap:12px;margin-top:12px}
+.logo.lg .r i{height:3px}
+.logo.lg .r b{font-size:13px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(7,9,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav{display:flex;align-items:center;gap:30px}
+nav a{font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+nav a:hover,nav a.on{color:var(--white)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;background:var(--blue);color:var(--black);border:0;font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#4AA6FF}
+.btn.ghost{background:transparent;color:var(--white);border:2px solid var(--white)}
+.btn.ghost:hover{background:var(--white);color:var(--black)}
+nav .btn{height:42px;padding:0 18px;font-size:11px;color:var(--black)}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{padding-top:100px;padding-bottom:100px;position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
+.hero .ghostword{position:absolute;right:-40px;bottom:-60px;font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:300px;line-height:.8;color:#0C1015;pointer-events:none;user-select:none;letter-spacing:-.02em}
+.hero h1{font-size:clamp(42px,6.4vw,88px);margin:22px 0 0;max-width:12ch}
+.hero h1 span{color:var(--blue)}
+.bar{width:110px;height:7px;background:var(--blue);margin:32px 0 26px}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:560px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.hphoto{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);clip-path:polygon(0 0,86% 0,100% 9%,100% 100%,14% 100%,0 91%)}
+.hphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 35%;filter:saturate(.9)}
+.hphoto .tag{position:absolute;top:0;left:0;background:var(--blue);color:var(--black);font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:12px;letter-spacing:.18em;padding:9px 14px;z-index:2}
+
+section.s{padding:100px 0;border-bottom:1px solid var(--line)}
+.s h2{font-size:clamp(32px,4.4vw,56px);margin-top:16px}
+.s .intro{color:var(--muted);font-size:19px;max-width:640px;margin-top:22px}
+
+/* sample work */
+.reel{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.v{margin:0}
+.v .frame{position:relative;aspect-ratio:9/16;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.v.ph .frame::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,#0F141A 22px 23px)}
+.v.ph .frame::after{content:"Video coming";position:absolute;top:16px;right:16px;font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--steel)}
+.v .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border:2px solid var(--steel);border-radius:50%}
+.v .play::after{content:"";position:absolute;left:24px;top:19px;border-left:18px solid var(--steel);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.v figcaption{padding:16px 2px 0}
+.v figcaption b{display:block;font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:10px;letter-spacing:.28em;color:var(--blue);text-transform:uppercase;margin-bottom:6px}
+.v figcaption span{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:17px;text-transform:uppercase;line-height:1.1;display:block}
+
+/* audience / why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:56px}
+.w{padding:38px 32px 42px;border-right:1px solid var(--line)}
+.w:last-child{border-right:0}
+.w .n{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:15px;color:var(--blue);letter-spacing:.1em}
+.w h3{font-size:23px;margin:18px 0 12px}
+.w p{color:var(--muted);font-size:16px}
+
+/* offer */
+.offer{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.o{background:var(--panel);border:1px solid var(--line);padding:30px 26px 32px}
+.o .n{font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:13px;color:var(--blue);letter-spacing:.12em}
+.o h3{font-size:19px;margin:16px 0 10px;line-height:1.1}
+.o p{color:var(--muted);font-size:15px}
+.fits{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:34px}
+.fits .kicker{margin-right:6px;color:var(--steel)}
+.fits i{font-style:normal;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid #26303B;color:var(--white)}
+
+/* process */
+.steps{list-style:none;margin-top:44px;border-top:1px solid var(--line);max-width:820px}
+.steps li{display:grid;grid-template-columns:64px 1fr;padding:20px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:17px}
+.steps li b{font-family:var(--wide);font-stretch:125%;font-weight:900;color:var(--blue);font-size:14px;letter-spacing:.1em;padding-top:3px}
+.steps li strong{color:var(--white);font-weight:600}
+
+/* contact */
+.contact{background:var(--panel)}
+.contact .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.contact .side p{color:var(--muted);margin-top:16px;font-size:17px}
+.direct a{font-family:var(--wide);font-stretch:110%;font-weight:800;color:var(--white);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:3px;display:inline-block;margin-top:8px}
+.card{background:var(--black);border:1px solid var(--line);border-top:6px solid var(--blue);padding:40px 36px}
+label.f{display:block;font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+input,textarea{width:100%;background:var(--panel2);border:1px solid #26303B;color:var(--white);font:inherit;font-size:16px;padding:14px 16px;border-radius:0;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:130px;resize:vertical}
+.field{margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card .btn{width:100%;margin-top:6px}
+.msg{display:none;margin-top:16px;padding:14px 16px;border:1px solid var(--blue);color:var(--white);font-size:15px}
+.msg.show{display:block}
+.err{color:#FF6B6B;font-size:13px;margin-top:6px;display:none}
+.err.show{display:block}
+
+footer{padding:80px 0 50px}
+footer .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+footer .links{display:flex;gap:28px;flex-wrap:wrap}
+footer .links a{font-family:var(--wide);font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+footer .links a[href^="mailto"]{text-transform:none;letter-spacing:.04em}
+footer .links a:hover{color:var(--white)}
+footer .bottom{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--steel);font-size:13px;flex-wrap:wrap;gap:10px}
+
+@media (max-width:980px){
+  nav a:not(.btn){display:none}
+  .hero .wrap,.contact .grid{grid-template-columns:1fr;gap:44px}
+  .hphoto{max-width:440px}
+  .reel{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:1fr}
+  .w{border-right:0;border-bottom:1px solid var(--line)}
+  .w:last-child{border-bottom:0}
+  .offer{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  .hero .wrap{padding-top:64px;padding-bottom:72px}
+  section.s{padding:76px 0}
+  .offer,.two{grid-template-columns:1fr}
+  .reel{gap:10px}
+  .logo .t{font-size:13px}
+  .logo.lg .t{font-size:26px}
+  .logo.lg{padding:16px 20px 14px}
+  .hero .ghostword{font-size:180px}
+  .card{padding:30px 22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Alpha Dad Hours home"><span class="t">ALPHA DAD</span><span class="r"><i></i><b>HOURS</b><i></i></span></a>
+    <nav aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#email">The email</a>
+      <a class="on" href="/work-with-me/">Work with me</a>
+      <a href="/#life">Life</a>
+      <a class="btn" href="#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="ghostword" aria-hidden="true">ADH</div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">UGC · Brand content · Partnerships</div>
+      <h1>Content from a dad your customers <span>get.</span></h1>
+      <div class="bar"></div>
+      <p class="lead">I'm Judson, the dad behind Alpha Dad Hours. I make honest, cinematic content that shows your product doing its job in a real dad's life: the early training in the garage, the long workday, the weekends with the family.</p>
+      <div class="ctas">
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Let's talk</a>
+      </div>
+    </div>
+    <div class="hphoto">
+      <img src="../judson.jpg" alt="Judson training in his home gym">
+      <div class="tag">THE CREATOR</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="kicker">Sample work</div>
+    <h2>What it looks like.</h2>
+    <p class="intro">Vertical, ad-ready video with dark, cinematic tones: hook, product in use, honest take. Made to run on your channels or in paid ads.</p>
+    <!--
+      TO ADD A VIDEO: put the .mp4 in /work-with-me/ (e.g. spot1.mp4), then for that tile:
+        1) remove " ph" from class="v ph"
+        2) replace the <div class="play"></div> line with:
+           <video src="spot1.mp4" controls playsinline preload="metadata"></video>
+        3) update the label and title under it
+    -->
+    <div class="reel">
+      <figure class="v ph"><div class="frame"><div class="play"></div></div><figcaption><b>Supplements</b><span>Pre-workout before sunrise</span></figcaption></figure>
+      <figure class="v ph"><div class="frame"><div class="play"></div></div><figcaption><b>Coffee</b><span>First cup in the garage</span></figcaption></figure>
+      <figure class="v ph"><div class="frame"><div class="play"></div></div><figcaption><b>Apparel</b><span>Garage to the workday</span></figcaption></figure>
+      <figure class="v ph"><div class="frame"><div class="play"></div></div><figcaption><b>Gear</b><span>What's in my home gym</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="kicker">Why me</div>
+    <h2>Real dad. Real hours.</h2>
+    <div class="why">
+      <div class="w"><div class="n">01</div><h3>I live it</h3><p>Husband, dad of two boys, Realtor and former college baseball coach. I've been training before the house wakes up for over a year. Your product shows up in a life your customers recognize.</p></div>
+      <div class="w"><div class="n">02</div><h3>I reach dads</h3><p>Alpha Dad Hours speaks to dads and busy men who keep saying "I don't have time." Fitness, lifestyle and fatherhood, in the gym and out of it.</p></div>
+      <div class="w"><div class="n">03</div><h3>I make it look good</h3><p>Cinematic, dark-toned edits that fit premium brands. No cheesy unboxings or over-scripted reads.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="kicker">What I make</div>
+    <h2>Ways to work together.</h2>
+    <div class="offer">
+      <div class="o"><div class="n">01</div><h3>UGC video</h3><p>Ad-ready video with usage rights, for your own channels and paid ads.</p></div>
+      <div class="o"><div class="n">02</div><h3>Sponsored Reels</h3><p>Your product in my real routine, posted to @alphadadhours on Instagram and TikTok.</p></div>
+      <div class="o"><div class="n">03</div><h3>Email features</h3><p>A spot in Before They Wake, my weekly email for dads.</p></div>
+      <div class="o"><div class="n">04</div><h3>Monthly content</h3><p>A steady flow of fresh videos each month for brands I'd use anyway.</p></div>
+    </div>
+    <div class="fits"><span class="kicker">A fit for</span><i>Supplements and protein</i><i>Coffee and drinks</i><i>Apparel</i><i>Home gym gear</i><i>Recovery and sleep</i><i>Grooming</i><i>Outdoor</i></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Simple from start to finish.</h2>
+    <ul class="steps">
+      <li><b>01</b><span><strong>Tell me about your brand.</strong> Product, goals and timeline, through the form below or by email.</span></li>
+      <li><b>02</b><span><strong>I send ideas and rates.</strong> A few concepts built around my real routine, plus my rates.</span></li>
+      <li><b>03</b><span><strong>I test the product.</strong> I only make content for things I'd actually use.</span></li>
+      <li><b>04</b><span><strong>You get the content.</strong> Edited, on time, ready to post or run.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s contact" id="contact">
+  <div class="wrap grid">
+    <div class="side">
+      <div class="kicker">Let's talk</div>
+      <h2>Got a brand that fits?</h2>
+      <p>Tell me what you have in mind and I'll get back to you with ideas and rates.</p>
+      <p class="direct">Or email me directly:<br><a href="mailto:alphadadhours@gmail.com">alphadadhours@gmail.com</a></p>
+    </div>
+    <div class="card">
+      <form name="brand-inquiry" method="POST" data-netlify="true" netlify-honeypot="company-url" id="brandForm" novalidate>
+        <input type="hidden" name="form-name" value="brand-inquiry">
+        <p class="sr"><label>Leave blank <input name="company-url"></label></p>
+        <div class="two">
+          <div class="field"><label class="f" for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name"></div>
+          <div class="field"><label class="f" for="b-brand">Brand</label><input id="b-brand" name="brand"></div>
+        </div>
+        <div class="field"><label class="f" for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email"><div class="err" id="b-err">Enter a valid email.</div></div>
+        <div class="field"><label class="f" for="b-msg">What do you have in mind?</label><textarea id="b-msg" name="message" placeholder="Product, timeline, type of content..."></textarea></div>
+        <button class="btn" type="submit">Send it</button>
+        <div class="msg" id="b-msgbox"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <a class="logo lg" href="/" aria-label="Alpha Dad Hours"><span class="t">ALPHA DAD</span><span class="r"><i></i><b>HOURS</b><i></i></span></a>
+      <div class="links">
+        <a href="/#email">The email</a>
+        <a href="/work-with-me/">Work with me</a>
+        <a href="https://www.instagram.com/alphadadhours/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:alphadadhours@gmail.com">alphadadhours@gmail.com</a>
+      </div>
+    </div>
+    <div class="bottom"><span>© 2026 Alpha Dad Hours</span><span>alphadadhours.com</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var live = /alphadadhours\.com$|netlify\.app$/.test(location.hostname);
+  var f=document.getElementById('brandForm'), e=document.getElementById('b-email'),
+      err=document.getElementById('b-err'), msg=document.getElementById('b-msgbox');
+  e.addEventListener('input',function(){err.classList.remove('show');});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){err.classList.add('show');e.focus();return;}
+    if(!live){msg.textContent='Preview only. This form starts working once the site is live on Netlify.';msg.classList.add('show');return;}
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){if(!r.ok)throw 0;msg.textContent="Got it. I'll be in touch soon.";msg.classList.add('show');f.reset();})
+      .catch(function(){msg.textContent="That didn't go through. Try again in a minute.";msg.classList.add('show');});
+  });
+})();
+</script>
+</body>
+</html>
